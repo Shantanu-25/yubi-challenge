@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: apms-postgres
+    environment:
+      POSTGRES_USER: apms
+      POSTGRES_PASSWORD: apms_password
+      POSTGRES_DB: apms_db
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apms -d apms_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - apms_pg_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apms-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://apms:apms_password@postgres:5432/apms_db
+      DEFAULT_SIMULATION_SEED: "42"
+      DEFAULT_SIMULATION_DAYS: "504"
+      DEFAULT_NUM_CLIENTS: "50"
+      LLM_MODE: deterministic
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: apms-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  apms_pg_data:
