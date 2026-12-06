@@ -4,7 +4,7 @@
 - **Institution:** `VIT BHOPAL UNIVERSITY`
 - **Roll Number:** `23BCG10120`
 - **Repository URL:** `https://github.com/Shantanu-25/yubi-challenge`
-- **Target Commit SHA:** `28118d0 (HEAD -> master, Yubi/master) Initial Commit`
+- **Target Commit SHA:** `28118d061867a0b2a2b92161824b791ad06a6c9f`
 
 ---
 
