@@ -1,10 +1,10 @@
 # APMS Technical Submission
 
-- **Candidate Name:** `[CANDIDATE_NAME]`
-- **Institution:** `[INSTITUTION]`
-- **Roll Number:** `[ROLL_NUMBER]`
-- **Repository URL:** `[REPOSITORY_URL]`
-- **Target Commit SHA:** `[TARGET_COMMIT_SHA]`
+- **Candidate Name:** `Shantanu Giri`
+- **Institution:** `VIT BHOPAL UNIVERSITY`
+- **Roll Number:** `23BCG10120`
+- **Repository URL:** `https://github.com/Shantanu-25/yubi-challenge`
+- **Target Commit SHA:** `28118d0 (HEAD -> master, Yubi/master) Initial Commit`
 
 ---
 
